@@ -37,10 +37,13 @@ void setup() {
 }
 
 void loop() {
-  unsigned long now_millis = millis();
-
   // Update all serial data as need be.
   read_serial();
+
+  // Get the millis elapsed as a local value so that all calls get something
+  // that's at least consistent (i.e. doesn't keep creeping up after every
+  // operation).
+  unsigned long now_millis = millis();
 
   // Do any event animation, if one is available.  Otherwise, go with idle.
   if(!do_event_animation(current_animation, now_millis, last_animation_began_millis))
@@ -179,6 +182,41 @@ void read_serial() {
           }
         }
 
+        break;
+      }
+      case COMMAND_EVENT_ANIMATION: {
+        switch(input) {
+          case EVENT_ANIMATION_POINT:
+            current_animation = EventAnimation::POINT;
+            break;
+          case EVENT_ANIMATION_CRASH:
+            current_animation = EventAnimation::CRASH;
+            break;
+          case EVENT_ANIMATION_BUS_STOP:
+            current_animation = EventAnimation::BUS_STOP;
+            break;
+          case EVENT_ANIMATION_BUG_SPLAT:
+            current_animation = EventAnimation::BUG_SPLAT;
+            break;
+          case EVENT_ANIMATION_DAWN_GUARD:
+            current_animation = EventAnimation::DAWN_GUARD;
+            break;
+          case EVENT_ANIMATION_ALPHA_FLIGHT:
+            current_animation = EventAnimation::ALPHA_FLIGHT;
+            break;
+          case EVENT_ANIMATION_NIGHT_WATCH:
+            current_animation = EventAnimation::NIGHT_WATCH;
+            break;
+          case EVENT_ANIMATION_ZETA_SHIFT:
+            current_animation = EventAnimation::ZETA_SHIFT;
+            break;
+          case EVENT_ANIMATION_OMEGA_SHIFT:
+            current_animation = EventAnimation::OMEGA_SHIFT;
+            break;
+        }
+
+        // In any event, reset.
+        reset_inputs();
         break;
       }
       default:
