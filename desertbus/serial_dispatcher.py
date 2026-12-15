@@ -2,7 +2,7 @@
 
 from desertbus.shift_data import Shift
 from desertbus.config import get_setting, ConfigKey, IdleLedFade, GroundEffects
-from enum import StrEnum
+from desertbus.led_animation import LedAnimation
 import logging
 import serial
 
@@ -46,30 +46,6 @@ _EVENT_ANIMATION_ALPHA_FLIGHT = '5'
 _EVENT_ANIMATION_NIGHT_WATCH = '6'
 _EVENT_ANIMATION_ZETA_SHIFT = '7'
 _EVENT_ANIMATION_OMEGA_SHIFT = '8'
-
-class Animation(StrEnum):
-    """Event animations that may occur.  Technically, this doesn't really belong
-    in serial_dispatcher, but given it covers both shift transitions and events
-    (so it doesn't belong in either of those), I don't really have any better
-    place to put it at the moment."""
-    # A point has been scored.
-    POINT = 'Point'
-    # The bus has crashed.
-    CRASH = 'Crash'
-    # A bus stop has been achieved.
-    BUS_STOP = 'BusStop'
-    # A bug has splatted.
-    BUG_SPLAT = 'BugSplat'
-    # Dawn Guard has begun.
-    DAWN_GUARD = 'DawnGuard'
-    # Alpha Flight has begun.
-    ALPHA_FLIGHT = 'AlphaFlight'
-    # Night Watch has begun.
-    NIGHT_WATCH = 'NightWatch'
-    # LLLLLLLET'S GET READY TO RUMBLE!!!!!
-    ZETA_SHIFT = 'ZetaShift'
-    # Omega Shift has begun.
-    OMEGA_SHIFT = 'OmegaShift'
 
 def init_serial():
     """Initializes serial communications.  If serial's already initialized, does
@@ -168,7 +144,7 @@ def change_ground_effects(effect: GroundEffects):
         case _:
             raise ValueError(f"Invalid value passed to change_ground_effects(): {effect}")
 
-def start_animation(animation: Animation):
+def start_animation(animation: LedAnimation):
     """Sends the command to start an event animation."""
     match(animation):
         case Animation.POINT:
