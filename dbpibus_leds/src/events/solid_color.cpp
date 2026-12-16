@@ -4,7 +4,7 @@
 
 void SolidColor::draw(Adafruit_NeoPixel* strip, unsigned int elapsed_millis) {
   // This one's simple: Just flood the whole cabin with one color.
-  for(int i = 0; i < NEOPIXEL_STRAND_LENGTH; i++) {
+  for(int i = 0; i < CABIN_LIGHT_COUNT; i++) {
     strip->setPixelColor(i, color);
   }
 }
