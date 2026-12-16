@@ -3,65 +3,80 @@
     Definition of the events functions.
 */
 
+#include <Adafruit_NeoPixel.h>
+#include <algorithm>
+#include <utility>
+#include <queue>
+#include <vector>
+
 #include "events.h"
 #include "globals.h"
+#include "events/base_animation.h"
 
-bool do_event_animation(EventAnimation event, unsigned long now_millis, unsigned long last_animation_began_millis) {
+// The last seen event animation.  If this is different from what's given to
+// do_event_animation, we need to restart the animation.
+EventAnimation last_seen_event = EventAnimation::NONE;
+
+// The current animation queue.
+std::queue<std::pair<unsigned long, BaseAnimation*>> anim_queue = {};
+
+const std::vector<BaseAnimation*>& getSequenceForEventAnimation(EventAnimation event) {
+  // TODO: Fill out more events.
+  return DEBUG_ANIMATION;
+}
+
+bool do_event_animation(Adafruit_NeoPixel* strip, EventAnimation event, unsigned long now_millis) {
   if(event == EventAnimation::NONE) {
     // If nothing's being animated, stop right away and return false.
+    last_seen_event = EventAnimation::NONE;
     return false;
   }
 
-  // TODO: Events!
-  return false;
+  if(event != last_seen_event) {
+    // Aha!  A new event (that isn't NONE)!  Rebuild the queue!
+    anim_queue = {};
+
+    const std::vector<BaseAnimation*>& anims = getSequenceForEventAnimation(event);
+
+    unsigned long next_start_millis = now_millis;
+
+    // The first anim object needs to happen immediately, else it will show up
+    // "late" (that is, after the queue is created).  It might be a matter of
+    // milliseconds, but still, I like to be thorough once in a while.
+    anims.front()->draw(strip, 0);
+    strip->show();
+
+    // Now, build the queue.  Each element is a pair of the end time in millis
+    // (the first has the current now_millis) and the actual object.
+    for_each(anims.begin(), anims.end(), [&next_start_millis](BaseAnimation* a) {
+      next_start_millis += a->getDuration();
+      anim_queue.push(std::make_pair(next_start_millis, a));
+    });
+
+    // With the queue made, update last_seen_event.
+    last_seen_event = event;
+  }
+
+  // Figure out if we need to advance the queue yet.
+  while(!anim_queue.empty() && anim_queue.front().first < now_millis) {
+    // The queue ISN'T empty yet, and the front of the queue's end time is
+    // BEFORE the current time.  Pop!
+    anim_queue.pop();
+  }
+
+  if(anim_queue.empty()) {
+    // The queue is empty!  That means we've processed everything and thus
+    // should head back to idle mode.
+    return false;
+  } else {
+    // We've got something to draw!
+    auto queue_front = anim_queue.front();
+
+    // Draw the anim object!  For the elapsed time param, whe issue is that we
+    // have the time it should END and the time it is NOW, so any unsigned math
+    // we can do on that will go BACKWARD, hence the awkwardness.
+    queue_front.second->draw(strip, queue_front.second->getDuration() - (queue_front.first - now_millis));
+    strip->show();
+  }
+  return true;
 }
-
-const AnimationStep ANIMATION_BUS_STOP[] = {
-  {1300, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_WHITE, Adafruit_NeoPixel::Color(128, 128, 128)},
-  {3000, AnimationType::SOLID_COLOR, Adafruit_NeoPixel::Color(128, 128, 128), COLOR_OFF, COLOR_OFF},
-  {1400, AnimationType::WASH_MIDDLE_IN, Adafruit_NeoPixel::Color(128, 128, 128), COLOR_WHITE, COLOR_OFF},
-  {0, AnimationType::END, COLOR_OFF, COLOR_OFF, COLOR_OFF}
-};
-
-const AnimationStep ANIMATION_CRASH[] = {
-  {800, AnimationType::WASH_BACK_FRONT, COLOR_OFF, COLOR_RED, Adafruit_NeoPixel::Color(128, 0, 0)},
-  {1200, AnimationType::FADE_COLORS, Adafruit_NeoPixel::Color(128, 0, 0), COLOR_RED, COLOR_OFF},
-  {2500, AnimationType::FADE_COLORS, COLOR_RED, COLOR_OFF, COLOR_OFF},
-  {500, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {0, AnimationType::END, COLOR_OFF, COLOR_OFF, COLOR_OFF}
-};
-
-const AnimationStep ANIMATION_BUG_SPLAT[] = {
-  {1000, AnimationType::WASH_BACK_FRONT, COLOR_OFF, COLOR_GREEN, Adafruit_NeoPixel::Color(0, 128, 0)},
-  {2300, AnimationType::SOLID_COLOR, Adafruit_NeoPixel::Color(128, 0, 0), COLOR_OFF, COLOR_OFF},
-  {2600, AnimationType::FADE_COLORS, Adafruit_NeoPixel::Color(128, 0, 0), COLOR_OFF, COLOR_OFF},
-  {0, AnimationType::END, COLOR_OFF, COLOR_OFF, COLOR_OFF}
-};
-
-const AnimationStep ANIMATION_OMEGA_SHIFT[] = {
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_DAWNGUARD, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_ALPHAFLIGHT, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_NIGHTWATCH, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_ZETASHIFT, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_DAWNGUARD, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_ALPHAFLIGHT, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_NIGHTWATCH, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_ZETASHIFT, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_DAWNGUARD, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_ALPHAFLIGHT, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_NIGHTWATCH, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {1000, AnimationType::WASH_MIDDLE_OUT, COLOR_OFF, COLOR_WHITE, COLOR_OFF},
-  {1000, AnimationType::SOLID_COLOR, COLOR_OFF, COLOR_OFF, COLOR_OFF},
-  {0, AnimationType::END, COLOR_OFF, COLOR_OFF, COLOR_OFF}
-};

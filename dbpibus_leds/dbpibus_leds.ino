@@ -61,8 +61,10 @@ void loop() {
   // operation).
   unsigned long now_millis = millis();
 
-  // Do any event animation, if one is available.  Otherwise, go with idle.
-  if(!do_event_animation(current_animation, now_millis, last_animation_began_millis))
+  // Do any event animation, if one is available.
+  if(!do_event_animation(strip, current_animation, now_millis)) {
+    // Otherwise, reset the animation to NONE and go idle.
+    current_animation = EventAnimation::NONE;
     do_idle_animation(strip, now_millis, shift, idle_type, ground_effects);
   }
 
