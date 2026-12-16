@@ -12,8 +12,6 @@
 const int NEOPIXEL_PIN = 16;
 /** The number of lights in the NeoPixel strand.  Change as necessary. */
 const int NEOPIXEL_STRAND_LENGTH = 20;
-/** The NeoPixel strip object. */
-extern Adafruit_NeoPixel strip;
 
 /**
  * Number of lights in the cabin of the bus.  Anything past this is assumed to

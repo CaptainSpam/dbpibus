@@ -1,3 +1,4 @@
+#include <Adafruit_NeoPixel.h>
 #include <hardware/watchdog.h>
 
 #include "src/globals.h"
@@ -9,6 +10,7 @@
 Shift shift = Shift::INVALID;
 IdleType idle_type = IdleType::SLOW;
 GroundEffects ground_effects = GroundEffects::MATCH_IDLE;
+Adafruit_NeoPixel* strip;
 
 char current_command = ' ';
 char current_config = ' ';
@@ -23,13 +25,16 @@ void setup() {
   // Fire up some serial!
   Serial1.begin(9600);
 
+  // Make the NeoPixel object.  This'll be passed all over the place.
+  strip = new Adafruit_NeoPixel(NEOPIXEL_STRAND_LENGTH, NEOPIXEL_PIN);
+
   // NeoPixels start up now, too!
-  strip.begin();
+  strip->begin();
   // The rainbow is just to confirm I'm sending LED data correctly; this should
   // get overwritten as soon as the Zero boots up and sends data.
-  strip.rainbow(0, 3);
-  strip.setBrightness(50);
-  strip.show();
+  strip->rainbow(0, 3);
+  strip->setBrightness(50);
+  strip->show();
 
   if(watchdog_enable_caused_reboot()) {
     Serial.print("Restarted due to watchdog!  This is probably bad.\n");
@@ -58,7 +63,8 @@ void loop() {
 
   // Do any event animation, if one is available.  Otherwise, go with idle.
   if(!do_event_animation(current_animation, now_millis, last_animation_began_millis))
-    do_idle_animation(now_millis, shift, idle_type, ground_effects);
+    do_idle_animation(strip, now_millis, shift, idle_type, ground_effects);
+  }
 
   // PET THE DOG
   watchdog_update();
