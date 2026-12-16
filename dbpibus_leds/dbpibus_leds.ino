@@ -1,3 +1,5 @@
+#include <hardware/watchdog.h>
+
 #include "src/globals.h"
 #include "src/serial_constants.h"
 #include "src/enum_constants.h"
@@ -29,10 +31,19 @@ void setup() {
   strip.setBrightness(50);
   strip.show();
 
+  if(watchdog_enable_caused_reboot()) {
+    Serial.print("Restarted due to watchdog!  This is probably bad.\n");
+  }
+
+  // Start up the watchdog, too.  3 seconds (3000ms) should be way more than
+  // enough per loop.  Of course, I don't know what to do (besides reset) if the
+  // watchdog DOES pop off...
+  watchdog_enable(3000, 1);
+
   // Then, ask for the config to be re-sent, if the Zero's awake at this point.
-  // Realistically, the only way it won't is if this is a dev situation, as the
-  // Zero otherwise absolutely won't finish booting before the Pico starts
-  // running.
+  // Realistically, the only way it won't is if this is a dev situation (or if
+  // the watchdog reset us), as the Zero otherwise absolutely won't finish
+  // booting before the Pico starts running.
   request_config();
 }
 
@@ -48,6 +59,9 @@ void loop() {
   // Do any event animation, if one is available.  Otherwise, go with idle.
   if(!do_event_animation(current_animation, now_millis, last_animation_began_millis))
     do_idle_animation(now_millis, shift, idle_type, ground_effects);
+
+  // PET THE DOG
+  watchdog_update();
 }
 
 void request_config() {
