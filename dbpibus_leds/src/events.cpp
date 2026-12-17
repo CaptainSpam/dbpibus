@@ -72,7 +72,7 @@ bool do_event_animation(Adafruit_NeoPixel* strip, EventAnimation event, unsigned
     // We've got something to draw!
     auto queue_front = anim_queue.front();
 
-    // Draw the anim object!  For the elapsed time param, whe issue is that we
+    // Draw the anim object!  For the elapsed time param, the issue is that we
     // have the time it should END and the time it is NOW, so any unsigned math
     // we can do on that will go BACKWARD, hence the awkwardness.
     queue_front.second->draw(strip, queue_front.second->getDuration() - (queue_front.first - now_millis));

@@ -48,14 +48,14 @@ const std::vector<BaseAnimation*> ANIMATION_BUS_STOP = {
 };
 
 const std::vector<BaseAnimation*> ANIMATION_CRASH = {
-  new WashColor(800, COLOR_OFF, COLOR_RED, Adafruit_NeoPixel::Color(128, 0, 0), WashDirection::BACK_TO_FRONT),
+  new WashColor(800, COLOR_OFF, Adafruit_NeoPixel::Color(128, 0, 0), COLOR_RED, WashDirection::BACK_TO_FRONT),
   new FadeColors(1200, Adafruit_NeoPixel::Color(128, 0, 0), COLOR_RED),
   new FadeColors(2500, COLOR_RED, COLOR_OFF),
   new SolidColor(500, COLOR_OFF)
 };
 
 const std::vector<BaseAnimation*> ANIMATION_BUG_SPLAT = {
-  new WashColor(1000, COLOR_OFF, COLOR_GREEN, Adafruit_NeoPixel::Color(0, 128, 0), WashDirection::FRONT_TO_BACK),
+  new WashColor(1000, COLOR_OFF, Adafruit_NeoPixel::Color(0, 128, 0), COLOR_GREEN, WashDirection::FRONT_TO_BACK),
   new SolidColor(2300, Adafruit_NeoPixel::Color(128, 0, 0)),
   new FadeColors(2600, Adafruit_NeoPixel::Color(128, 0, 0), COLOR_OFF)
 };
