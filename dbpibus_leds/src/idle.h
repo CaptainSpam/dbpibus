@@ -14,6 +14,7 @@
 /**
  * Do whatever is necessary for the idle animation.
  *
+ * @param strip a pointer to the NeoPixel strip object
  * @param now_millis the current time, in millis
  * @param shift the current driving shift
  * @param idle_type the type of idle animation
