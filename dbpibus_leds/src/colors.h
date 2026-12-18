@@ -16,6 +16,7 @@ const uint32_t COLOR_GREEN = Adafruit_NeoPixel::Color(0, 255, 0);
 const uint32_t COLOR_BLUE = Adafruit_NeoPixel::Color(0, 0, 255);
 const uint32_t COLOR_MAGENTA = Adafruit_NeoPixel::Color(255, 0, 255);
 const uint32_t COLOR_YELLOW = Adafruit_NeoPixel::Color(255, 255, 0);
+const uint32_t COLOR_CYAN = Adafruit_NeoPixel::Color(0, 255, 255);
 const uint32_t COLOR_WHITE = Adafruit_NeoPixel::Color(255, 255, 255);
 const uint32_t COLOR_OFF = Adafruit_NeoPixel::Color(0, 0, 0);
 
