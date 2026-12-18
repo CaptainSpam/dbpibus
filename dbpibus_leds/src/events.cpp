@@ -21,8 +21,20 @@ EventAnimation last_seen_event = EventAnimation::NONE;
 std::queue<std::pair<unsigned long, BaseAnimation*>> anim_queue = {};
 
 const std::vector<BaseAnimation*>& getSequenceForEventAnimation(EventAnimation event) {
-  // TODO: Fill out more events.
-  return DEBUG_ANIMATION;
+  switch(event) {
+    case EventAnimation::POINT:
+      return ANIMATION_POINT;
+    case EventAnimation::CRASH:
+      return ANIMATION_CRASH;
+    case EventAnimation::BUG_SPLAT:
+      return ANIMATION_BUG_SPLAT;
+    case EventAnimation::BUS_STOP:
+      return ANIMATION_BUS_STOP;
+    case EventAnimation::OMEGA_SHIFT:
+      return ANIMATION_OMEGA_SHIFT;
+    default:
+      return ANIMATION_EMPTY;
+  }
 }
 
 bool do_event_animation(Adafruit_NeoPixel* strip, EventAnimation event, unsigned long now_millis) {

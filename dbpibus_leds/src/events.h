@@ -43,6 +43,9 @@ const std::vector<BaseAnimation*> DEBUG_ANIMATION = {
   new SolidColor(1000, COLOR_OFF)
 };
 
+// This shouldn't happen, but is convenient as a default in the switch.
+const std::vector<BaseAnimation*> ANIMATION_EMPTY = {};
+
 const std::vector<BaseAnimation*> ANIMATION_POINT = {
   new WashColor(1000, COLOR_OFF, COLOR_YELLOW, COLOR_WHITE, WashDirection::FRONT_TO_BACK),
   new FadeColors(800, COLOR_YELLOW, COLOR_OFF),
