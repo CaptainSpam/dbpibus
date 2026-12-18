@@ -13,6 +13,7 @@
 #include "events/fade_colors.h"
 #include "events/solid_color.h"
 #include "events/wash_color.h"
+#include "events/sparkles.h"
 #include "enum_constants.h"
 #include "colors.h"
 
@@ -23,6 +24,7 @@ const std::vector<BaseAnimation*> DEBUG_ANIMATION = {
   new WashColor(500, COLOR_RED, COLOR_OFF, COLOR_WHITE, WashDirection::BACK_TO_FRONT),
   new WashColor(500, COLOR_OFF, COLOR_RED, COLOR_WHITE, WashDirection::IN_TO_MIDDLE),
   new WashColor(500, COLOR_RED, COLOR_OFF, COLOR_WHITE, WashDirection::OUT_FROM_MIDDLE),
+  new Sparkles(5000, 50, 150, COLOR_RED, COLOR_WHITE),
   new FadeColors(1000, COLOR_OFF, COLOR_RED),
   new SolidColor(1000, COLOR_RED),
   new FadeColors(1000, COLOR_RED, COLOR_GREEN),
@@ -41,6 +43,14 @@ const std::vector<BaseAnimation*> DEBUG_ANIMATION = {
   new SolidColor(1000, COLOR_OFF)
 };
 
+const std::vector<BaseAnimation*> ANIMATION_POINT = {
+  new WashColor(1000, COLOR_OFF, COLOR_YELLOW, COLOR_WHITE, WashDirection::FRONT_TO_BACK),
+  new FadeColors(800, COLOR_YELLOW, COLOR_OFF),
+  new SolidColor(500, COLOR_OFF),
+  new Sparkles(1600, 50, 100, COLOR_YELLOW, COLOR_WHITE),
+  new SolidColor(3000, COLOR_OFF)
+};
+
 const std::vector<BaseAnimation*> ANIMATION_BUS_STOP = {
   new WashColor(1300, COLOR_OFF, Adafruit_NeoPixel::Color(128, 128, 128), COLOR_WHITE, WashDirection::OUT_FROM_MIDDLE),
   new SolidColor(3000, Adafruit_NeoPixel::Color(128, 128, 128)),
@@ -56,8 +66,8 @@ const std::vector<BaseAnimation*> ANIMATION_CRASH = {
 
 const std::vector<BaseAnimation*> ANIMATION_BUG_SPLAT = {
   new WashColor(1000, COLOR_OFF, Adafruit_NeoPixel::Color(0, 128, 0), COLOR_GREEN, WashDirection::FRONT_TO_BACK),
-  new SolidColor(2300, Adafruit_NeoPixel::Color(128, 0, 0)),
-  new FadeColors(2600, Adafruit_NeoPixel::Color(128, 0, 0), COLOR_OFF)
+  new SolidColor(2300, Adafruit_NeoPixel::Color(0, 128, 0)),
+  new FadeColors(2600, Adafruit_NeoPixel::Color(0, 128, 0), COLOR_OFF)
 };
 
 const std::vector<BaseAnimation*> ANIMATION_OMEGA_SHIFT = {
