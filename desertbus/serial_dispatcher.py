@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-from desertbus.shift_data import Shift
 from desertbus.config import get_setting, ConfigKey, IdleLedFade, GroundEffects
 from desertbus.led_animation import LedAnimation
 import logging
@@ -71,7 +70,7 @@ def is_serial_ready() -> bool:
     """Returns true if serial is ready to go, false if it isn't."""
     return _ser is not None
 
-def handle_config_request(shift: Shift):
+def handle_config_request(shift):
     """Checks for an incoming config request from the Pico and acts
     accordingly."""
     if not is_serial_ready():
@@ -100,8 +99,12 @@ def dispatch_config():
     change_idle_type(get_setting(ConfigKey.IDLE_LED_FADE))
     change_ground_effects(get_setting(ConfigKey.GROUND_EFFECTS))
 
-def change_shift(shift: Shift):
+def change_shift(shift):
     """Sends the command to change the current idle colors for the shift."""
+
+    # This is to avoid a circular dependency.
+    from desertbus.shift_data import Shift
+
     match(shift):
         case Shift.DAWN_GUARD:
             _dispatch(_COMMAND_SET_IDLE_ANIMATION + _IDLE_ANIMATION_DAWNGUARD)
@@ -147,23 +150,23 @@ def change_ground_effects(effect: GroundEffects):
 def start_animation(animation: LedAnimation):
     """Sends the command to start an event animation."""
     match(animation):
-        case Animation.POINT:
+        case LedAnimation.POINT:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_POINT)
-        case Animation.CRASH:
+        case LedAnimation.CRASH:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_CRASH)
-        case Animation.BUS_STOP:
+        case LedAnimation.BUS_STOP:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_BUS_STOP)
-        case Animation.BUG_SPLAT:
+        case LedAnimation.BUG_SPLAT:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_BUG_SPLAT)
-        case Animation.DAWN_GUARD:
+        case LedAnimation.DAWN_GUARD:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_DAWN_GUARD)
-        case Animation.ALPHA_FLIGHT:
+        case LedAnimation.ALPHA_FLIGHT:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_ALPHA_FLIGHT)
-        case Animation.NIGHT_WATCH:
+        case LedAnimation.NIGHT_WATCH:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_NIGHT_WATCH)
-        case Animation.ZETA_SHIFT:
+        case LedAnimation.ZETA_SHIFT:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_ZETA_SHIFT)
-        case Animation.OMEGA_SHIFT:
+        case LedAnimation.OMEGA_SHIFT:
             _dispatch(_COMMAND_EVENT_ANIMATION + _EVENT_ANIMATION_OMEGA_SHIFT)
         case _:
             raise ValueError(f"Invalid value passed to start_animation(): {animation}")
