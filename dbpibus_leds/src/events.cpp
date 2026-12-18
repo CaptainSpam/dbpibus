@@ -43,12 +43,13 @@ bool do_event_animation(Adafruit_NeoPixel* strip, EventAnimation event, unsigned
     // The first anim object needs to happen immediately, else it will show up
     // "late" (that is, after the queue is created).  It might be a matter of
     // milliseconds, but still, I like to be thorough once in a while.
+    anims.front()->init();
     anims.front()->draw(strip, 0);
     strip->show();
 
     // Now, build the queue.  Each element is a pair of the end time in millis
     // (the first has the current now_millis) and the actual object.
-    for_each(anims.begin(), anims.end(), [&next_start_millis](BaseAnimation* a) {
+    std::for_each(anims.begin(), anims.end(), [&next_start_millis](BaseAnimation* a) {
       next_start_millis += a->getDuration();
       anim_queue.push(std::make_pair(next_start_millis, a));
     });
@@ -62,6 +63,11 @@ bool do_event_animation(Adafruit_NeoPixel* strip, EventAnimation event, unsigned
     // The queue ISN'T empty yet, and the front of the queue's end time is
     // BEFORE the current time.  Pop!
     anim_queue.pop();
+
+    // And init!
+    if(!anim_queue.empty()) {
+      anim_queue.front().second->init();
+    }
   }
 
   if(anim_queue.empty()) {

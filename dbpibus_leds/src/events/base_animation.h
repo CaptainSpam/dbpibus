@@ -18,6 +18,14 @@ class BaseAnimation {
     }
 
     /**
+     * Perform any init duties that may be needed.  This is called once each
+     * time this particular instance is next up in its sequence, before the
+     * first draw() call is made.  Note that an animation might not need any
+     * special init handling; the default implementation does nothing.
+     */
+    virtual void init() {}
+
+    /**
      * Draw out whatever is necessary for this animation at the given time.
      *
      * @param strip the NeoPixel object
