@@ -6,6 +6,7 @@ from enum import Enum, auto
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from desertbus.simple_animation_view import SimpleAnimationView
+from desertbus.led_animation import LedAnimation
 
 PACIFIC_ZONEINFO = ZoneInfo('America/Vancouver')
 
@@ -364,14 +365,14 @@ OMEGA_SHIFT_ANIM = [
 def make_view_for_shift(lcd, shift: Shift, priority: int = 5) -> SimpleAnimationView:
     match(shift):
         case Shift.DAWN_GUARD:
-            return SimpleAnimationView(lcd, DAWN_GUARD_ANIM, "Dawn Transition", priority)
+            return SimpleAnimationView(lcd, DAWN_GUARD_ANIM, "Dawn Transition", priority, LedAnimation.DAWN_GUARD)
         case Shift.ALPHA_FLIGHT:
-            return SimpleAnimationView(lcd, ALPHA_FLIGHT_ANIM, "Alpha Transition", priority)
+            return SimpleAnimationView(lcd, ALPHA_FLIGHT_ANIM, "Alpha Transition", priority, LedAnimation.ALPHA_FLIGHT)
         case Shift.NIGHT_WATCH:
-            return SimpleAnimationView(lcd, NIGHT_WATCH_ANIM, "Night Transition", priority)
+            return SimpleAnimationView(lcd, NIGHT_WATCH_ANIM, "Night Transition", priority, LedAnimation.NIGHT_WATCH)
         case Shift.ZETA_SHIFT:
-            return SimpleAnimationView(lcd, ZETA_SHIFT_ANIM, "Zeta Transition", priority)
+            return SimpleAnimationView(lcd, ZETA_SHIFT_ANIM, "Zeta Transition", priority, LedAnimation.ZETA_SHIFT)
         case Shift.OMEGA_SHIFT:
-            return SimpleAnimationView(lcd, OMEGA_SHIFT_ANIM, "Omega Transition", priority)
+            return SimpleAnimationView(lcd, OMEGA_SHIFT_ANIM, "Omega Transition", priority, LedAnimation.OMEGA_SHIFT)
         case _:
             raise ValueError(f"Invalid value passed to make_view_for_shift(): {shift}")

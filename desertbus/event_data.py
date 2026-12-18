@@ -6,6 +6,7 @@ from typing import List
 from enum import Enum, auto
 from desertbus.simple_animation_view import SimpleAnimationView
 from desertbus.vst_data import VstData
+from desertbus.led_animation import LedAnimation
 
 class Event(Enum):
     """The events."""
@@ -151,12 +152,12 @@ def make_view_for_event(lcd, event: Event, priority: int) -> SimpleAnimationView
     """Makes a single event view."""
     match event:
         case Event.POINT:
-            return SimpleAnimationView(lcd, POINT_GET_ANIM, "Point Get Animation", priority)
+            return SimpleAnimationView(lcd, POINT_GET_ANIM, "Point Get Animation", priority, LedAnimation.POINT)
         case Event.CRASH:
-            return SimpleAnimationView(lcd, CRASH_ANIM, "Crash Animation", priority)
+            return SimpleAnimationView(lcd, CRASH_ANIM, "Crash Animation", priority, LedAnimation.CRASH)
         case Event.SPLAT:
-            return SimpleAnimationView(lcd, BUG_SPLAT_ANIM, "Bug Splat Animation", priority)
+            return SimpleAnimationView(lcd, BUG_SPLAT_ANIM, "Bug Splat Animation", priority, LedAnimation.BUG_SPLAT)
         case Event.STOP:
-            return SimpleAnimationView(lcd, BUS_STOP_ANIM, "Bus Stop Animation", priority)
+            return SimpleAnimationView(lcd, BUS_STOP_ANIM, "Bus Stop Animation", priority, LedAnimation.BUS_STOP)
         case _:
             raise ValueError(f'Invalid event enum {event}!')

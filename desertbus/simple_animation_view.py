@@ -7,6 +7,7 @@ from collections import deque
 import adafruit_character_lcd.character_lcd as characterlcd
 from desertbus.button_handler import ButtonData
 import desertbus.serial_dispatcher as serial_dispatcher
+from desertbus.led_animation import LedAnimation
 
 logger = logging.getLogger(__name__)
 
@@ -21,13 +22,15 @@ class SimpleAnimationView(BaseView):
                  lcd: characterlcd.Character_LCD,
                  anim_sequence: list,
                  name: str="Unnamed Animation",
-                 priority: int=10):
+                 priority: int=10,
+                 led_animation: LedAnimation=None):
         super().__init__(lcd)
         logger.info(f"Initializing SimpleAnimationView ({name})!")
         self._name = name
         self._priority = priority
         self._anim_sequence = anim_sequence
         self._anim_deque = None
+        self._led_animation = led_animation
 
     @property
     def priority(self):
@@ -60,6 +63,10 @@ class SimpleAnimationView(BaseView):
         # should wait for the last frame and then stop.
         result.append((next_time_millis, None, None))
 
+        # Also, tell the Pico to set its own animation in motion.
+        if self._led_animation is not None:
+            serial_dispatcher.start_animation(self._led_animation)
+
         return result
 
     def _do_animation_frame(self, anim_deque: deque) -> bool:
@@ -75,6 +82,7 @@ class SimpleAnimationView(BaseView):
             # If the deque is empty already, we're likely bailing out of an in-
             # progress animation.
             logger.info('anim_deque is empty, bailing out of animation...')
+            serial_dispatcher.stop_animation()
             return True
 
         current_time_millis = time.time() * 1000
