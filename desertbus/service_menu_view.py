@@ -495,9 +495,16 @@ class ServiceMenuView(BaseView):
                     self._menu_stack.append(extra)
                 case _ReturnType.GO_TO_VIEW:
                     logger.debug(f'Telling the main loop to show {extra}...')
-                    # We have to update _previous_buttons here, as we're
-                    # returning here, too.
-                    self._previous_buttons = buttons
+                    # If we're going to another view, we're about to lose
+                    # control of the screen, AND we won't get button updates.
+                    # This includes the release for the select button that we
+                    # probably used to get here.  Since by the time we're coming
+                    # back we won't care about the previous state of the
+                    # buttons, reset previous_buttons to all falses.
+                    self._previous_buttons = ButtonData(back=False,
+                                                        minus=False,
+                                                        plus=False,
+                                                        select=False)
                     return self._get_test_view(extra)
 
         # After processing, remember the last-known buttons.
