@@ -90,14 +90,8 @@ const std::vector<BaseAnimation*> ANIMATION_OMEGA_SHIFT = {
   new SolidColor(1000, COLOR_OFF),
   new WashColor(1000, COLOR_OFF, COLOR_OFF, COLOR_ZETASHIFT, WashDirection::OUT_FROM_MIDDLE),
   new SolidColor(1000, COLOR_OFF),
-  new WashColor(1000, COLOR_OFF, COLOR_OFF, COLOR_DAWNGUARD, WashDirection::OUT_FROM_MIDDLE),
-  new SolidColor(1000, COLOR_OFF),
-  new WashColor(1000, COLOR_OFF, COLOR_OFF, COLOR_ALPHAFLIGHT, WashDirection::OUT_FROM_MIDDLE),
-  new SolidColor(1000, COLOR_OFF),
-  new WashColor(1000, COLOR_OFF, COLOR_OFF, COLOR_NIGHTWATCH, WashDirection::OUT_FROM_MIDDLE),
-  new SolidColor(1000, COLOR_OFF),
-  new WashColor(1000, COLOR_OFF, COLOR_OFF, COLOR_ZETASHIFT, WashDirection::OUT_FROM_MIDDLE),
-  new SolidColor(1000, COLOR_OFF),
+  new WashColor(1000, COLOR_OFF, COLOR_OFF, COLOR_WHITE, WashDirection::OUT_FROM_MIDDLE),
+  new SolidColor(5000, COLOR_OFF),
 };
 
 /**
