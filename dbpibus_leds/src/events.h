@@ -13,6 +13,7 @@
 #include "events/fade_colors.h"
 #include "events/solid_color.h"
 #include "events/wash_color.h"
+#include "events/wash_color_smooth.h"
 #include "events/sparkles.h"
 #include "enum_constants.h"
 #include "colors.h"
@@ -24,6 +25,10 @@ const std::vector<BaseAnimation*> DEBUG_ANIMATION = {
   new WashColor(500, COLOR_RED, COLOR_OFF, COLOR_WHITE, WashDirection::BACK_TO_FRONT),
   new WashColor(500, COLOR_OFF, COLOR_RED, COLOR_WHITE, WashDirection::IN_TO_MIDDLE),
   new WashColor(500, COLOR_RED, COLOR_OFF, COLOR_WHITE, WashDirection::OUT_FROM_MIDDLE),
+  new WashColorSmooth(500, COLOR_OFF, COLOR_RED, COLOR_WHITE, WashDirection::FRONT_TO_BACK),
+  new WashColorSmooth(500, COLOR_RED, COLOR_OFF, COLOR_WHITE, WashDirection::BACK_TO_FRONT),
+  new WashColorSmooth(500, COLOR_OFF, COLOR_RED, COLOR_WHITE, WashDirection::IN_TO_MIDDLE),
+  new WashColorSmooth(500, COLOR_RED, COLOR_OFF, COLOR_WHITE, WashDirection::OUT_FROM_MIDDLE),
   new Sparkles(5000, 50, 150, COLOR_RED, COLOR_WHITE),
   new FadeColors(1000, COLOR_OFF, COLOR_RED),
   new SolidColor(1000, COLOR_RED),
